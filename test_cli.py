@@ -145,6 +145,13 @@ async def test_drive_cwd():
 # Main
 # ---------------------------------------------------------------------------
 
+def test_remove(tmp):
+    code, out, err = cli(["plugins", "remove", "gdragon/windows"], tmp)
+    assert code == 0, (out, err)
+    assert not (Path(tmp) / "config/.a0lite/plugins/gdragon/windows").exists()
+    print("PASS: test_remove")
+
+
 def main():
     tmp = bootstrap()
     tests = [
@@ -153,6 +160,7 @@ def main():
         lambda: test_sessions(tmp),
         lambda: test_restart(tmp),
         lambda: run_async(test_drive_cwd()),
+        lambda: test_remove(tmp),
     ]
     names = [
         "test_plugins_list",
@@ -160,11 +168,12 @@ def main():
         "test_sessions",
         "test_restart",
         "test_drive_cwd",
+        "test_remove",
     ]
 
     passed = 0
     failed = 0
-    for name, test in zip(names, tests):
+    for name, test in zip(names, tests, strict=True):
         try:
             test()
             passed += 1

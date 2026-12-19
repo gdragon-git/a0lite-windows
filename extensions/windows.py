@@ -30,6 +30,7 @@ if os.name == "nt":
     import inspect
     import sys
     from extensions import terminal, session
+    from ._locking import windows_lock
 
     def validate(module, name, signatures):
         fn = getattr(module, name, None)
@@ -87,8 +88,6 @@ if os.name == "nt":
 
     @before("core.config.locked")
     def locked(call):
-        from ._locking import windows_lock
-
         call.result = windows_lock(paths.HOME)
 
     @before("extensions.session.folder")
