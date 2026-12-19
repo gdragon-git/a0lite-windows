@@ -1,0 +1,15 @@
+model,side,round,exit_code
+GPT-6 Luna,Git Bash,1,1
+Haiku 5.5,Git Bash,7,1
+GPT-6 Luna,Git Bash,8,1
+GPT-6 Luna,Git Bash,9,1
+DeepSeek V4.1 Flash 1214,Git Bash,13,2
+Haiku 5.5,PowerShell 7,3,128
+GPT-6 Luna,PowerShell 7,4,1
+DeepSeek V4.1 Flash 1214,PowerShell 7,4,1
+DeepSeek V4.1 Flash 1214,PowerShell 7,6,0
+DeepSeek V4.1 Flash 1214,PowerShell 7,11,1
+GPT-6 Luna,PowerShell 7,12,1
+DeepSeek V4.1 Flash 1214,WSL Bash,6,1
+MiniCPM-V 4.7,PowerShell 7,10,1
+MiniCPM-V 4.7,PowerShell 7,14,1

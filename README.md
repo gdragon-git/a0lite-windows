@@ -35,6 +35,24 @@ With A0 Lite 0.16.x already installed, use `a0lite plugins install gdragon-git/a
 
 The plugin starts a spare shell during a model turn when no terminal session exists. Unused spares close at the end of the turn. Reset and Ctrl+C terminate the shell job and its descendants. Full-screen programs may require a separate console.
 
+## Windows and WSL2 comparison
+
+On one machine running A0 Lite 0.16.0 and Native Windows v0.2.6, **all three backends passed all 495 Venice task checks combined**. Git Bash had the lowest median time and estimated cost of the two Windows options. WSL had the lowest overall median and cost.
+
+| Backend | Perfect sessions | Median | Mean | Total tokens | Failed calls | Est. cost |
+|---|---:|---:|---:|---:|---:|---:|
+| Git Bash | 45/45 | 12.36 s | 15.21 s | 550,525 | 5/193 | $0.08109 |
+| PowerShell 7 | 45/45 | 14.62 s | 15.90 s | 585,987 | 6/194 | $0.08899 |
+| WSL Bash | 45/45 | 11.69 s | 15.15 s | 496,161 | 1/171 | $0.07327 |
+
+Each backend ran 15 sessions per model with Claude Haiku 5.5, GPT-6 Luna and DeepSeek V4.1 Flash 1214. Times include agent startup and inference, excluding WSL distribution startup. Estimated costs cover all 45 sessions per row. Every failed terminal call was followed by a successful task outcome.
+
+In a separate ten-command replay without inference, Git Bash took **106.8 ms** at the median versus **564.3 ms** for WSL, an 81.1% reduction. WSL delivered warm output fastest. These tests measure different parts of the workflow.
+
+The 45 additional local MiniCPM-V 4.7 sessions passed 143 of 165 checks. All 15 interval merge attempts missed the grading criteria.
+
+[Read the 180-session report and charts](benchmarks/v0.2.6/README.md) · [Review the protocol](benchmarks/v0.2.6/PROTOCOL.md) · [Inspect session results](benchmarks/v0.2.6/agent-rounds.csv)
+
 ## Maintenance
 
 Run `a0lite plugins update gdragon/windows` to update. Use `a0lite plugins off gdragon/windows` to disable or `a0lite plugins remove gdragon/windows` to uninstall while the plugin is active. Restart after changes. Without this plugin, native Windows operations that rely on Unix interfaces may fail. To recover, close A0 Lite and return to a fresh home. Keep existing homes until your files are backed up. Uninstalling leaves Git for Windows and the home in place.
