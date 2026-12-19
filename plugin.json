@@ -1,0 +1,8 @@
+{
+  "name": "gdragon/windows",
+  "categories": ["terminal", "tools", "protocols"],
+  "title": "Native Windows",
+  "description": "Native Windows terminals with Git Bash, PowerShell 7 fallback and authenticated local sessions",
+  "version": "0.2.6",
+  "a0lite": ">=0.16.0,<0.17.0"
+}
