@@ -55,7 +55,7 @@ When no terminal session exists, the plugin starts a spare shell during a model 
 
 ## Windows and WSL2 comparison
 
-On one machine running A0 Lite 0.16.0 and Native Windows v0.2.6, **all three backends passed all 495 Venice task checks combined**. Git Bash had the lowest median time and estimated cost of the two Windows options. WSL had the lowest overall median and cost.
+On one machine running A0 Lite 0.16.0 and Native Windows v0.2.6, **the three backends passed all 495 checks combined using a cloud model router**. Git Bash had the lowest median time and estimated cost of the two Windows options. WSL had the lowest overall median and cost.
 
 | Backend | Perfect sessions | Median | Mean | Total tokens | Failed calls | Est. cost |
 |---|---:|---:|---:|---:|---:|---:|
@@ -63,7 +63,7 @@ On one machine running A0 Lite 0.16.0 and Native Windows v0.2.6, **all three bac
 | PowerShell 7 | 45/45 | 14.62 s | 15.90 s | 585,987 | 6/194 | $0.08899 |
 | WSL Bash | 45/45 | 11.69 s | 15.15 s | 496,161 | 1/171 | $0.07327 |
 
-Each backend ran 15 sessions per model with Claude Haiku 5.5, GPT-6 Luna and DeepSeek V4.1 Flash 1214. Times include agent startup and inference, excluding WSL distribution startup. Estimated costs cover all 45 sessions per row. All Venice sessions passed every graded task, including sessions with failed terminal calls.
+Each backend ran 15 sessions per model with Claude Haiku 5.5, GPT-6 Luna and DeepSeek V4.1 Flash 1214. Times include agent startup and inference, excluding WSL distribution startup. Estimated costs cover all 45 sessions per row. All cloud sessions passed every graded task, including sessions with failed terminal calls.
 
 In a separate ten-command replay without inference, Git Bash took **106.8 ms** at the median versus **564.3 ms** for WSL, an 81.1% reduction. WSL delivered warm output fastest. These tests measure different parts of the workflow.
 

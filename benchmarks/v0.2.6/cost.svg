@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 583" width="820" height="583" role="img"><title>Estimated Venice cost</title><rect width="820" height="583" rx="16" fill="#f4f7fa"/>
-<text x="28" y="39" font-family="Segoe UI,Arial,sans-serif" font-weight="700" font-size="24" fill="#142b43">Estimated Venice cost</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 583" width="820" height="583" role="img"><title>Estimated cloud cost</title><rect width="820" height="583" rx="16" fill="#f4f7fa"/>
+<text x="28" y="39" font-family="Segoe UI,Arial,sans-serif" font-weight="700" font-size="24" fill="#142b43">Estimated cloud cost</text>
 <text x="28" y="66" font-family="Segoe UI,Arial,sans-serif" font-weight="400" font-size="15" fill="#405974">USD per 15 sessions   •   Includes provider-reported cache reads and writes</text>
 <text x="28" y="101" font-family="Segoe UI,Arial,sans-serif" font-weight="700" font-size="16" fill="#142b43">Haiku 5.5</text>
 <text x="28" y="133" font-family="Segoe UI,Arial,sans-serif" font-weight="400" font-size="15" fill="#142b43">Git Bash</text>

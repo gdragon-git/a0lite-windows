@@ -2,7 +2,7 @@
 
 ## Matched comparison
 
-Use the same Venice model, endpoint, request settings and fixtures on Windows Git Bash, Windows PowerShell 7 and native WSL Bash. Record actual tool descriptions. Git Bash and WSL share the stock description while the Windows plugin supplies platform context and a separate PowerShell description. A separate local arm uses the installed MiniCPM-V 4.7 model directly through A0 Lite.
+Use the same cloud model, endpoint, request settings and fixtures on Windows Git Bash, Windows PowerShell 7 and native WSL Bash. Record actual tool descriptions. Git Bash and WSL share the stock description while the Windows plugin supplies platform context and a separate PowerShell description. A separate local arm uses the installed MiniCPM-V 4.7 model directly through A0 Lite.
 
 Plan 15 rounds per model and backend. Rotate the starting backend across rounds and across successive blocks of three, so each backend is first, second and third five times per model. Run serially with new scratch directories, homes and empty history. Keep normal provider caching and record usage as returned. No conversation history is shared. Provider and local inference caches can persist. Use the standard terminal tool, with no manually prescribed sequence for live agents.
 
@@ -50,9 +50,9 @@ Grade independently in a disposable environment. Count one point per task, 55 po
 
 ## Execution notes
 
-The 135 Venice sessions used claude-haiku-5-5, openai-gpt-6-luna and deepseek-v4-1-flash-1214 with high reasoning requested, Venice system prompt disabled, and A0 Lite context settings of 150k compact / 200k limit. The provider can interpret reasoning settings differently by model. Each round ran three models serially. No extra unscored model sessions were added.
+The 135 sessions used a cloud model router to access claude-haiku-5-5, openai-gpt-6-luna and deepseek-v4-1-flash-1214 with high reasoning requested, the router's system prompt disabled, and A0 Lite context settings of 150k compact / 200k limit. The provider can interpret reasoning settings differently by model. Each round ran three models serially. No extra unscored model sessions were added.
 
-Cost estimates use Venice's observed USD rates per million tokens. Haiku and Luna cost $0.10 input, $0.01 cache read, $0.125 cache write and $0.50 output. Haiku one-hour cache writes cost $0.20. DeepSeek costs $0.15 input, $0.0075 cache read and $0.60 output. Cache reads and writes are deducted from standard input before applying rates. Estimates are independent of account credits.
+Cost estimates use the router's observed USD rates per million tokens. Haiku and Luna cost $0.10 input, $0.01 cache read, $0.125 cache write and $0.50 output. Haiku one-hour cache writes cost $0.20. DeepSeek costs $0.15 input, $0.0075 cache read and $0.60 output. Cache reads and writes are deducted from standard input before applying rates. Estimates are independent of account credits.
 
 The additional 45 local sessions used MiniCPM-V 4.7 35B-A3B Uncensored AD Q5_K-Q4_K via llama.cpp on one RTX 5090, temperature 0.2, maximum 8,192 tokens per response, 65,536 context, reasoning enabled. Each backend used a Windows loopback client per model request with a buffered response. WSL used Windows interop to reach the same client. This overhead is included. Compare backends within each model. Hardware, provider, tokenizers, caches and reasoning budgets differ between models.
 

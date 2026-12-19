@@ -8,13 +8,13 @@ Each model attempted the same 15 rounds per backend. Independent graders checked
 
 ## Highlights
 
-**Venice** · All 135 sessions passed all 495 task checks. The estimated cost of the 691 requests was $0.2433. WSL had the lowest median session time for Luna and DeepSeek. Git Bash led Haiku by 0.13 s. Each result is descriptive, with only 15 rounds per model and backend.
+**Cloud models** · All 135 sessions passed all 495 task checks. The estimated cost of the 691 requests was $0.2433. WSL had the lowest median session time for Luna and DeepSeek. Git Bash led Haiku by 0.13 s. Each result is descriptive, with only 15 rounds per model and backend.
 
-**Local MiniCPM-V 4.7** · 29/45 perfect sessions and 143/165 checks passed. MiniCPM passed 29 of the 30 base and totals sessions. It missed the interval merge in all 15 attempts across all three backends. The local runs used a single RTX 5090. They are reported separately because their inference settings and transport differ from Venice.
+**Local MiniCPM-V 4.7** · 29/45 perfect sessions and 143/165 checks passed. MiniCPM passed 29 of the 30 base and totals sessions. It missed the interval merge in all 15 attempts across all three backends. The local runs used a single RTX 5090. They are reported separately because their inference settings and transport differ from those of the cloud runs.
 
 **Shell replay** · With no model in the loop, Git Bash completed ten calls in 106.8 ms at the median against WSL’s 564.3 ms. That advantage did not translate into a consistent end-to-end lead.
 
-### Venice totals across the three models
+### Cloud totals across the three models
 
 | Backend | Perfect | Median s | Tokens | Generated | Failed calls | Est. USD |
 |---|---:|---:|---:|---:|---:|---:|
@@ -108,9 +108,9 @@ Two interval sessions show why the mean and median tell different stories. Haiku
 | MiniCPM-V 4.7 | PowerShell 7 | 104 | 341,145 | 281,526 | 25,489 | 366,634 | Local |
 | MiniCPM-V 4.7 | WSL Bash | 96 | 162,959 | 125,361 | 24,704 | 187,663 | Local |
 
-![Estimated Venice cost](cost.svg)
+![Estimated cloud cost](cost.svg)
 
-Token totals use each provider’s tokenizer. Request and response counts matched with complete usage for 180/180 sessions. Totals include only reported usage. Local inference has no Venice charge. GPU electricity and hardware costs were not measured.
+Token totals use each provider’s tokenizer. Request and response counts matched with complete usage for 180/180 sessions. Totals include only reported usage. Local inference has no cloud API charge. GPU electricity and hardware costs were not measured.
 
 ## Study files
 
