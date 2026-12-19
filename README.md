@@ -88,3 +88,7 @@ For development, clone the repository and run `python -I -B -X utf8 verify.py` f
 ## License
 
 [MIT](LICENSE). The terminal follow adapter includes code from A0 Lite under its [upstream MIT notice](LICENSE-A0LITE.txt).
+
+## Support development
+
+This plugin is free and open source. If it makes your Windows workflow a little easier, you can [buy me a coffee](https://buymeacoffee.com/gdragon).
