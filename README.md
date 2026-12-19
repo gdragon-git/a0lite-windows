@@ -1,5 +1,7 @@
 # Native Windows for A0 Lite
 
+[![A0 Lite Plugin](https://api.agent-zero.ai/lite/plugins/badge.svg?repo=gdragon-git/a0lite-windows)](https://www.agent-zero.ai/p/lite/plugins/?repo=gdragon-git/a0lite-windows)
+
 Run [A0 Lite](https://github.com/agent0ai/a0lite) on Windows with a persistent Git Bash or PowerShell 7 terminal. The plugin adds keyboard input, Windows file locking and authenticated local sessions. No WSL or Docker is required.
 
 **v0.2.6 supports A0 Lite 0.16.x.** Tested on Windows with Python 3.13 and A0 Lite 0.16.0. Earlier versions are unsupported. Use a standard user account and a trusted working directory. Read [SECURITY.md](SECURITY.md) before installing.
